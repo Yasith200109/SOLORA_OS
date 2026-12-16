@@ -1,0 +1,21 @@
+# Build output
+bin/
+obj/
+.vs/
+.vscode/
+[Bb]uild/
+[Dd]ebug/
+[Rr]elease/
+x64/
+x86/
+artifacts/
+
+# User-specific
+*.user
+*.suo
+*.cache
+*.log
+
+# OS
+.DS_Store
+Thumbs.db
