@@ -1,0 +1,15 @@
+<Application
+    x:Class="Solora.App.App"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+    <Application.Resources>
+        <ResourceDictionary>
+            <Color x:Key="SoloraBackgroundColor">#FF101116</Color>
+            <Color x:Key="SoloraSurfaceColor">#CC20222B</Color>
+            <Color x:Key="SoloraAccentColor">#FF8B9CFF</Color>
+            <SolidColorBrush x:Key="SoloraBackgroundBrush" Color="{StaticResource SoloraBackgroundColor}" />
+            <SolidColorBrush x:Key="SoloraSurfaceBrush" Color="{StaticResource SoloraSurfaceColor}" />
+            <SolidColorBrush x:Key="SoloraAccentBrush" Color="{StaticResource SoloraAccentColor}" />
+        </ResourceDictionary>
+    </Application.Resources>
+</Application>
