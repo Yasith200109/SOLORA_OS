@@ -1,0 +1,42 @@
+name: Windows CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: windows-ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build-and-test:
+    name: Build and test on Windows
+    runs-on: windows-latest
+    timeout-minutes: 30
+
+    steps:
+      - name: Checkout source
+        uses: actions/checkout@v4
+
+      - name: Set up .NET 10 SDK
+        uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: 10.0.x
+
+      - name: Show SDK information
+        run: dotnet --info
+
+      - name: Restore solution
+        run: dotnet restore .\SOLORA.sln
+
+      - name: Build solution
+        run: dotnet build .\SOLORA.sln --configuration Release --no-restore -p:Platform=x64
+
+      - name: Run unit tests
+        run: dotnet test .\SOLORA.sln --configuration Release --no-build -p:Platform=x64 --logger "console;verbosity=normal"
