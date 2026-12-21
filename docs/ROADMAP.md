@@ -1,15 +1,23 @@
 # SOLORA OS — Roadmap
 
-## Phase 1 — Foundation (current)
+## Phase 1 — Foundation
+
+**Implementation status: complete. Final acceptance: Windows CI and manual desktop validation.**
 
 - [x] Define product scope and architecture
 - [x] Create WinUI 3 app scaffold
-- [x] Add initial menu bar / desktop / Dock composition
-- [ ] Build and run on Windows 11
-- [ ] Add logging, settings persistence and automated tests
-- [ ] Confirm baseline memory and idle CPU
+- [x] Add menu bar / desktop / Dock composition
+- [x] Add live local clock
+- [x] Create platform-independent Core project
+- [x] Add versioned JSON preferences model and atomic persistence
+- [x] Add malformed-settings recovery
+- [x] Add best-effort local logging and log rotation
+- [x] Add automated preferences unit tests
+- [x] Add Windows GitHub Actions restore/build/test workflow
+- [ ] Verify Windows CI is green
+- [ ] Launch manually on Windows 11 and complete display-scaling checks
 
-**Exit criteria:** app builds on Windows, launches reliably as a normal app, renders the shell layout, and closes without changing Windows shell configuration.
+**Exit criteria:** CI build and tests pass; the app launches reliably as a normal Windows application, renders the shell layout, and closes without changing Windows shell configuration.
 
 ## Phase 2 — Desktop experience
 
