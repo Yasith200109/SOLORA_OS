@@ -2,7 +2,7 @@
 
 ## Phase 1 — Foundation
 
-**Implementation status: complete. Final acceptance: Windows CI and manual desktop validation.**
+**Implementation and automated validation complete; manual desktop launch and DPI checks remain on the target PC.**
 
 - [x] Define product scope and architecture
 - [x] Create WinUI 3 app scaffold
@@ -14,7 +14,7 @@
 - [x] Add best-effort local logging and log rotation
 - [x] Add automated preferences unit tests
 - [x] Add Windows GitHub Actions restore/build/test workflow
-- [ ] Verify Windows CI is green
+- [x] Verify Windows CI is green using .NET 10.0.405 (0 warnings, 0 errors; 4/4 tests passed)
 - [ ] Launch manually on Windows 11 and complete display-scaling checks
 
 **Exit criteria:** CI build and tests pass; the app launches reliably as a normal Windows application, renders the shell layout, and closes without changing Windows shell configuration.
