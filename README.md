@@ -21,10 +21,10 @@ The Phase 1 implementation includes:
 - [x] Best-effort local application logging and basic log rotation
 - [x] Unit tests for preferences defaults, round-trip persistence and malformed-file recovery
 - [x] Windows GitHub Actions workflow for restore, build and test
-- [ ] Confirm the latest Windows CI run is green
+- [x] Confirm Windows CI is green on .NET 10.0.405 (0 warnings, 0 errors; 4/4 tests passed)
 - [ ] Launch the app manually on the target Windows 11 PC and check display scaling
 
-The source implementation is in place. Phase 1's final acceptance still requires a green Windows CI run and one manual launch on a real Windows 11 desktop.
+The implementation and automated validation are complete. One manual launch and display-scaling check on a real Windows 11 desktop remains before Phase 1 is fully accepted.
 
 ## Technology baseline
 
