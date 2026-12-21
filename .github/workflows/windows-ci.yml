@@ -29,6 +29,15 @@ jobs:
         with:
           dotnet-version: 10.0.x
 
+      - name: Verify selected .NET SDK
+        shell: pwsh
+        run: |
+          $sdkVersion = dotnet --version
+          Write-Host "Selected .NET SDK: $sdkVersion"
+          if (-not $sdkVersion.StartsWith("10.")) {
+            throw "SOLORA requires the .NET 10 SDK. Selected: $sdkVersion"
+          }
+
       - name: Show SDK information
         run: dotnet --info
 
