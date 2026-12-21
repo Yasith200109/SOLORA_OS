@@ -10,13 +10,13 @@ Create a polished, macOS-inspired desktop experience for Windows 11 while remain
 |---|---|---|
 | Language | C# | Strong Windows ecosystem, tooling and interop |
 | Runtime | .NET 10 LTS | Supported LTS baseline |
-| UI | WinUI 3 | Microsoft's recommended native UI framework |
+| UI | WinUI 3 | Native Windows desktop UI framework |
 | Platform APIs | Windows SDK / Win32 / WinRT | Native integration without coupling all UI code to P/Invoke |
 | Pattern | MVVM + feature modules | Testable state and isolated features |
-| Preferences | JSON initially | Simple, human-readable settings |
+| Preferences | Versioned JSON initially | Simple, human-readable local settings |
 | Local data | SQLite when needed | Durable searchable data for clipboard/history/index |
 | Packaging | MSIX or signed bootstrapper | Controlled install/update lifecycle |
-| CI | GitHub Actions on Windows runner | Reproducible Windows builds |
+| CI | GitHub Actions on Windows runner | Reproducible Windows builds and tests |
 
 ## High-level layers
 
@@ -28,6 +28,9 @@ Create a polished, macOS-inspired desktop experience for Windows 11 while remain
 │                 Application / ViewModels                  │
 │ Commands │ State │ Navigation │ Preferences │ Events      │
 ├───────────────────────────────────────────────────────────┤
+│                       SOLORA Core                          │
+│ Preference models │ JSON persistence │ Shared contracts   │
+├───────────────────────────────────────────────────────────┤
 │                    Feature Services                       │
 │ Search │ Clipboard │ Notifications │ Window Manager       │
 │ App Launcher │ Control Center │ File Browser │ Themes     │
@@ -37,29 +40,39 @@ Create a polished, macOS-inspired desktop experience for Windows 11 while remain
 └───────────────────────────────────────────────────────────┘
 ```
 
-## Proposed solution modules
+## Solution projects
 
-The first milestone keeps a single deployable app. Modules are separated by namespaces/projects only when their boundaries stabilize.
+- Solora.App: app lifecycle, WinUI window, presentation and Windows-specific services.
+- Solora.Core: platform-independent models, preferences persistence and shared contracts.
+- Solora.Core.Tests: unit tests for the Core layer.
+- Solora.Platform.Windows (planned): Windows-specific APIs, startup integration, shell notifications and window enumeration.
+- Solora.Features.* (planned): Dock, MenuBar, Search, ControlCenter, Notifications, Clipboard, Finder and Widgets.
 
-- `Solora.App`: app lifecycle, window, composition and dependency registration.
-- `Solora.Core` (planned): contracts, models, settings abstractions, event contracts.
-- `Solora.Platform.Windows` (planned): Windows-specific APIs, startup integration, shell notifications, window enumeration.
-- `Solora.Features.*` (planned): Dock, MenuBar, Search, ControlCenter, Notifications, Clipboard, Finder, Widgets.
-- `Solora.Tests` (planned): unit and integration tests.
+The initial release keeps one deployable app. Additional modules and projects are introduced when their boundaries stabilize.
 
 ## Runtime model
 
 1. SOLORA starts as a regular user-mode desktop app.
 2. A single process owns the primary desktop window and feature panels.
-3. Feature services are initialized lazily where practical.
-4. UI state is owned by view models and updated on the UI dispatcher.
-5. Windows integration is behind interfaces so it can be disabled or mocked.
-6. Optional startup launch is user-controlled and reversible.
+3. Preferences load from the current user's local application-data folder.
+4. Feature services are initialized lazily where practical.
+5. UI state is owned by view models and updated on the UI dispatcher.
+6. Windows integration is behind interfaces so it can be disabled or mocked.
+7. Optional startup launch is user-controlled and reversible.
+
+## Local data and diagnostics
+
+- Preferences: %LOCALAPPDATA%\SOLORA\settings.json.
+- Logs: %LOCALAPPDATA%\SOLORA\Logs\solora.log.
+- Malformed preferences are moved aside with a timestamped .corrupt- suffix before defaults are used.
+- The active log rotates at approximately 1 MB.
+- Logging is best-effort; logging failures must not prevent application startup.
+- Log entries must not include personal file names, clipboard contents or document content.
 
 ## Feature boundaries
 
 ### Desktop and shell chrome
-- Menu bar: app menu, active app title, status items, clock.
+- Menu bar: app menu, active app title, status items and clock.
 - Dock: pinned apps, running-app indicators, launch and activation.
 - Desktop surface: wallpaper, widgets and desktop shortcuts (later).
 - Window manager: enumerate, focus, minimize, restore and arrange windows.
@@ -101,12 +114,12 @@ These are goals, not measured results:
 - Never overwrite system files or patch Explorer.
 - Startup integration must be opt-in and removable.
 - Shell replacement, if ever implemented, must include a tested recovery path and explicit confirmation.
-- Clipboard and file indexing must be privacy-first, local by default, and configurable.
+- Clipboard and file indexing must be privacy-first, local by default and configurable.
 - Log operational errors without collecting personal file contents.
 
 ## Testing strategy
 
-- Unit tests for settings, commands, search ranking and state transitions.
+- Unit tests for preferences, commands, search ranking and state transitions.
 - Integration tests for Windows API adapters.
 - UI smoke tests on Windows 11.
 - Manual tests: multiple monitors, mixed DPI, sleep/resume, Explorer restart, app crash, reduced motion and low-end GPU.
