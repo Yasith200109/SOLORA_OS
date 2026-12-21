@@ -10,6 +10,7 @@
    - Windows 11 SDK
 4. .NET 10 SDK.
 5. Git.
+6. Windows App SDK runtime 2.7.2 for unpackaged app execution, unless deployed with the matching runtime.
 
 ## Verify the environment
 
@@ -19,25 +20,44 @@ dotnet --list-sdks
 git --version
 ```
 
-## Build and run
+## Clone, restore, build and test
 
 ```powershell
 git clone https://github.com/Yasith200109/SOLORA_OS.git
 cd SOLORA_OS
+
 dotnet restore .\SOLORA.sln
-dotnet build .\SOLORA.sln -c Debug
-dotnet run --project .\src\Solora.App\Solora.App.csproj
+dotnet build .\SOLORA.sln --configuration Release -p:Platform=x64
+dotnet test .\SOLORA.sln --configuration Release --no-build -p:Platform=x64
 ```
 
-If the Windows App SDK runtime is not present, use the Visual Studio deployment/debug profile or install the matching runtime from Microsoft's official Windows App SDK downloads page.
+Run the app from Visual Studio (F5), or:
 
-## First validation checklist
+```powershell
+dotnet run --project .\src\Solora.App\Solora.App.csproj --configuration Debug -p:Platform=x64
+```
 
-- [ ] Build succeeds on Windows 11.
+## Phase 1 implementation notes
+
+- The application project owns the WinUI lifecycle and desktop window.
+- The Core project contains platform-independent preference models and JSON persistence.
+- The Core.Tests project verifies the settings store without starting WinUI.
+- Preferences are written to %LOCALAPPDATA%\SOLORA\settings.json.
+- Logs are written to %LOCALAPPDATA%\SOLORA\Logs\solora.log; the active log is rotated after it exceeds approximately 1 MB.
+- Malformed settings files are preserved with a .corrupt-<timestamp> suffix, and default preferences are used.
+
+## First manual Windows validation
+
+- [ ] Windows CI build and test job is green.
 - [ ] Main window opens and closes normally.
 - [ ] Menu bar, desktop canvas and Dock render at 100%, 125%, 150% and 200% scaling.
+- [ ] Clock updates while the app is open.
+- [ ] A local settings file is created when preferences are saved by the app.
+- [ ] Logs are written locally and rotate after the size limit.
 - [ ] Window can be moved between monitors.
 - [ ] No Explorer or registry shell settings are modified.
 - [ ] App exits cleanly.
+
+If the Windows App SDK runtime is not present, install the matching runtime from Microsoft's official Windows App SDK downloads page.
 
 **Developed by Yasith Dissanayake.**
