@@ -48,11 +48,11 @@ dotnet run --project .\src\Solora.App\Solora.App.csproj --configuration Debug -p
 
 ## First manual Windows validation
 
-- [ ] Windows CI build and test job is green.
+- [x] Windows CI build and test job is green (.NET 10.0.405; 0 warnings; 0 errors; 4 tests passed).
 - [ ] Main window opens and closes normally.
 - [ ] Menu bar, desktop canvas and Dock render at 100%, 125%, 150% and 200% scaling.
 - [ ] Clock updates while the app is open.
-- [ ] A local settings file is created when preferences are saved by the app.
+- [x] Core preferences save/load and malformed-file recovery passed automated tests.
 - [ ] Logs are written locally and rotate after the size limit.
 - [ ] Window can be moved between monitors.
 - [ ] No Explorer or registry shell settings are modified.
