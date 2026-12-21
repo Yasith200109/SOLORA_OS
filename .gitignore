@@ -9,12 +9,15 @@ obj/
 x64/
 x86/
 artifacts/
+TestResults/
+coverage/
 
 # User-specific
 *.user
 *.suo
 *.cache
 *.log
+*.trx
 
 # OS
 .DS_Store
